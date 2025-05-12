@@ -8,6 +8,7 @@ import locale
 import logging
 import os
 import sys
+from PySide6.QtWidgets import QApplication, QWidget
 
 
 __project_name__ = "myproject"
@@ -24,15 +25,13 @@ else:
 current_locale, _ = locale.getlocale()
 if current_locale == "Italian_Italy":
     current_locale = "it_IT"
+elif current_locale == "English_world":
+    current_locale = "en_US"
 locale_path = os.path.join("files", "locale")
 dictionary = gettext.translation("main", locale_path, [current_locale])
 dictionary.install()
 _ = dictionary.gettext
 
-
-def main():
-    print("Done!")
-    pass
 
 
 if __name__ == "__main__":
@@ -44,8 +43,16 @@ if __name__ == "__main__":
 
     logger.info("App Started")
 
-    main()
+    app = QApplication(sys.argv)
+
+    # Create a Qt widget, which will be our window.
+    window = QWidget()
+    window.show()  # IMPORTANT!!!!! Windows are hidden by default.
+
+    # Start the event loop.
+    app.exec()
 
     logger.info("App Closed")
 
     sys.exit(0)
+
