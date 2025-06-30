@@ -6,6 +6,8 @@ import sys
 import traceback
 from types import SimpleNamespace
 
+from modules.paths import Paths
+
 
 class Config:
 
@@ -18,8 +20,9 @@ class Config:
             }
         }
         try:
-            write_file = open(self.config_file, mode="w", encoding="utf-8")
-        except:
+            write_file = open(self.config_file, mode="w+", encoding="utf-8")
+        except Exception as e:
+            print(e)
             return False
         else:
             json.dump(config_data, write_file)
@@ -44,8 +47,8 @@ class Config:
     def __init__(self, filename: str = "") -> None:
         # Load the configuration from file or create a new standard one
         if filename.strip() == "":
-            self.config_file = os.path.join("files", "config.json")
+            self.config_file = Paths.file("config.json")
         else:
-            self.config_file = os.path.join("files", filename)
+            self.config_file = Paths.file(filename)
         self.load_config()
         # self.data =

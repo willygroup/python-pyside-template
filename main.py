@@ -10,6 +10,8 @@ import os
 import sys
 from PySide6.QtWidgets import QApplication, QWidget
 
+from modules.paths import Paths
+
 
 __project_name__ = "myproject"
 
@@ -25,19 +27,18 @@ else:
 current_locale, _ = locale.getlocale()
 if current_locale == "Italian_Italy":
     current_locale = "it_IT"
-elif current_locale == "English_world":
+else:
     current_locale = "en_US"
-locale_path = os.path.join("files", "locale")
+locale_path = Paths.locales
 dictionary = gettext.translation("main", locale_path, [current_locale])
 dictionary.install()
 _ = dictionary.gettext
 
 
-
 if __name__ == "__main__":
 
     FORMAT = "%(asctime)-15s `%(name)s` => '%(message)s'"
-    log_file = os.path.join("files", f"{__project_name__}.log")
+    log_file = Paths.files(f"{__project_name__}.log")
     logging.basicConfig(filename=log_file, level=logging.INFO, format=FORMAT)
     logger = logging.getLogger("main")
 
@@ -55,4 +56,3 @@ if __name__ == "__main__":
     logger.info("App Closed")
 
     sys.exit(0)
-
