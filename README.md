@@ -36,7 +36,7 @@ $ .\scripts\create_python_venv_win.sh
 
 #### To activate the python environment
 ```shell
-$ .\scripta\activate_win_venv.ps1
+$ .\scripts\activate_win_venv.ps1
 ```
 
 #### To deactivate the python environment
@@ -53,7 +53,7 @@ $ python main.py
 #### Create a Windows executable
 # TODO check on this
 ```shell
-$ .\scriptas\create_exe.ps1
+$ .\scripts\create_exe.ps1
 ```
 
 ## Software Requirements
@@ -89,3 +89,6 @@ $ .\scriptas\create_exe.ps1
  ```bash
  $ msgfmt files/locale/it_IT/LC_MESSAGES/main.po -o files/locale/it_IT/LC_MESSAGES/main.mo
  ```
+
+## Translate
+Now you can use a software like poedit to edit the localization file: https://poedit.net/

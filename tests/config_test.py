@@ -1,8 +1,7 @@
+# pylint: disable=import-error, disable=broad-except disable=missing-module-docstring, disable=missing-class-docstring, disable=missing-function-docstring
 import shutil
 import unittest
 import os
-
-# pylint: disable=import-error
 from commons import get_test_dirname, prepare_env, restore_env
 from modules.config_mod import Config
 from modules.paths import Paths
@@ -17,10 +16,10 @@ class TestConfigodule(unittest.TestCase):
         config_file = Paths.file("not_existing_conf.json")
 
         try:
-            _config = Config(config_file)
+            _ = Config(config_file)
             self.assertTrue(os.path.isfile(config_file))
 
-        except Exception as e:
+        except (Exception,) as e:
             print(e)
             self.fail()
 
@@ -39,11 +38,11 @@ class TestConfigodule(unittest.TestCase):
         try:
             self.assertTrue(os.path.isfile(dest_config))
 
-            config = Config(dest_config)
+            _ = Config(dest_config)
 
             self.assertTrue(os.path.isfile(dest_config))
 
-        except Exception as e:
+        except (Exception,) as e:
             print(e)
             self.fail()
 
@@ -74,7 +73,7 @@ class TestConfigodule(unittest.TestCase):
 
             self.assertEqual(config.data.language, 'it')
             self.assertEqual(config.data.datas.data1, 1000)
-        except Exception as e:
+        except (Exception,) as e:
             print(e)
             self.fail()
 

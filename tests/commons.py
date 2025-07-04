@@ -1,3 +1,4 @@
+# pylint: disable=import-error, disable=broad-except disable=missing-module-docstring, disable=missing-class-docstring, disable=missing-function-docstring
 import os
 import shutil
 import tempfile
