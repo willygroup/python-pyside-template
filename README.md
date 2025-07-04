@@ -52,8 +52,18 @@ $ python main.py
 
 #### Create a Windows executable
 # TODO check on this
+
+## Edit my-app.spec file with changing the app name, and other stuff
+
+
+## Launch the following script that with the power of pyinstaller will try to create the executable file
 ```shell
 $ .\scripts\create_exe.ps1
+```
+
+## Once that a working dist/<appname>/<appname>.exe file is created you can launch the script
+```shell
+$ .\scripts\compile_installforge.py
 ```
 
 ## Software Requirements
