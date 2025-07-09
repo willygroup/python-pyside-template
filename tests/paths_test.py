@@ -54,6 +54,25 @@ class TestPathsMethods(unittest.TestCase):
         finally:
             restore_env(tmp_dir)
 
+    def test_icon(self):
+        '''
+        icon method test
+        '''
+
+        tmp_dir = prepare_env("paths_icon")
+
+        try:
+            Paths.init(tmp_dir)
+            self.assertEqual(Paths.icon("icon.ico"),
+                             os.path.join(tmp_dir, "files", "icons", "icon.ico"))
+
+        except (Exception,) as e:
+            print(e)
+            self.fail()
+
+        finally:
+            restore_env(tmp_dir)
+
     def test_locale(self):
         '''
         locale method test

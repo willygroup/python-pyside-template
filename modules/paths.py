@@ -17,6 +17,7 @@ class Paths:
     base = os.path.join(os.path.dirname(__file__), "..")
     files = os.path.join(base, "files")
     images = os.path.join(base, "files", "images")
+    icons = os.path.join(base, "files", "icons")
     locales = os.path.join(base, "files", "locale")
 
     # File loaders.
@@ -26,11 +27,16 @@ class Paths:
         cls.base = directory
         cls.files = os.path.join(cls.base, "files")
         cls.images = os.path.join(cls.base, "files", "images")
+        cls.icons = os.path.join(cls.base, "files", "icons")
         cls.locales = os.path.join(cls.base, "files", "locale")
 
     @classmethod
     def image(cls, filename):
         return os.path.join(cls.images, filename)
+
+    @classmethod
+    def icon(cls, filename):
+        return os.path.join(cls.icons, filename)
 
     @classmethod
     def locale(cls, filename):

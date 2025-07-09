@@ -1,7 +1,7 @@
 #! /usr/bin/env python
-'''
+"""
 MyProject Description
-'''
+"""
 
 import gettext
 import locale
@@ -17,6 +17,7 @@ if CURRENT_LOCALE == "Italian_Italy":
     CURRENT_LOCALE = "it_IT"
 else:
     CURRENT_LOCALE = "en_US"
+
 
 locale_path = Paths.locales
 dictionary = gettext.translation("main", locale_path, [CURRENT_LOCALE])
