@@ -7,18 +7,17 @@ import gettext
 import locale
 import logging
 import sys
-from PySide6.QtWidgets import QApplication, QWidget
-
+from PySide6.QtWidgets import QApplication, QMainWindow, QLabel
 from modules.paths import Paths
+from modules import __project_name__
 
-
-__project_name__ = "myproject"
 
 CURRENT_LOCALE, _ = locale.getlocale()
 if CURRENT_LOCALE == "Italian_Italy":
     CURRENT_LOCALE = "it_IT"
 else:
     CURRENT_LOCALE = "en_US"
+
 locale_path = Paths.locales
 dictionary = gettext.translation("main", locale_path, [CURRENT_LOCALE])
 dictionary.install()
@@ -37,7 +36,9 @@ if __name__ == "__main__":
     app = QApplication(sys.argv)
 
     # Create a Qt widget, which will be our window.
-    window = QWidget()
+    window = QMainWindow()
+    label = QLabel(_("hello"))
+    window.setCentralWidget(label)
     window.show()  # IMPORTANT!!!!! Windows are hidden by default.
 
     # Start the event loop.

@@ -90,6 +90,9 @@ $ .\scripts\compile_installforge.py
 
  Rename this file in `main.po` and copy it in the language directory `files/locale/<LANG>/LC_MESSAGES`
 
+## Translate
+Now you can use a software like poedit to edit the localization file: https://poedit.net/
+
 ## Create .mo translation file from .po
  ```bash
  $ msgfmt files/locale/<LANG>/LC_MESSAGES/main.po -o files/locale/<LANG>/LC_MESSAGES/main.mo
@@ -100,5 +103,3 @@ $ .\scripts\compile_installforge.py
  $ msgfmt files/locale/it_IT/LC_MESSAGES/main.po -o files/locale/it_IT/LC_MESSAGES/main.mo
  ```
 
-## Translate
-Now you can use a software like poedit to edit the localization file: https://poedit.net/
