@@ -1,4 +1,3 @@
-# pylint: disable=import-error, disable=broad-except disable=missing-module-docstring, disable=missing-class-docstring, disable=missing-function-docstring, disable=duplicate-code
 
 
 import os
@@ -47,6 +46,25 @@ class TestPathsMethods(unittest.TestCase):
             Paths.init(tmp_dir)
             self.assertEqual(Paths.image("image.png"),
                              os.path.join(tmp_dir, "files", "images", "image.png"))
+
+        except (Exception,) as e:
+            print(e)
+            self.fail()
+
+        finally:
+            restore_env(tmp_dir)
+
+    def test_icon(self):
+        '''
+        icon method test
+        '''
+
+        tmp_dir = prepare_env("paths_icon")
+
+        try:
+            Paths.init(tmp_dir)
+            self.assertEqual(Paths.icon("icon.ico"),
+                             os.path.join(tmp_dir, "files", "icons", "icon.ico"))
 
         except (Exception,) as e:
             print(e)

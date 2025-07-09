@@ -23,7 +23,7 @@ exe = EXE(
     [],
     exclude_binaries=True,
     name='my-app',
-    icon='files\\images\\icon.ico',
+    icon='files\\icons\\icon.ico',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

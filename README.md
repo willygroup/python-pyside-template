@@ -82,24 +82,30 @@ $ .\scripts\compile_installforge.py
  $ LANG=en_US.UTF-8 python main.py 
  ```
 
-## Create .po translation file
+## Translate you application
+
+### Create and update .po files with a script
+You can use the script 'create_translation_files.ps1' that update or create the .po files, then you can use poedit to translate and create the .mo files
+or you can create and update the files manually following the steps below.
+
+### Create .po translation file
  ```bash 
- $ xgettext main.py 
+ $ xgettext $(git ls-files '*.py') 
  ```
- This will create a `message.po` file in the root directory (if there are any message to translate).
+ This will create a `messages.po` file in the root directory (if there are any message to translate).
 
- Rename this file in `main.po` and copy it in the language directory `files/locale/<LANG>/LC_MESSAGES`
+ Copy it in the language directory `files/locale/<LANG>/LC_MESSAGES`
 
-## Translate
+### Translate
 Now you can use a software like poedit to edit the localization file: https://poedit.net/
 
-## Create .mo translation file from .po
+### Create .mo translation file from .po
  ```bash
- $ msgfmt files/locale/<LANG>/LC_MESSAGES/main.po -o files/locale/<LANG>/LC_MESSAGES/main.mo
+ $ msgfmt files/locale/<LANG>/LC_MESSAGES/messages.po -o files/locale/<LANG>/LC_MESSAGES/main.mo
  ```
 
  Example:
  ```bash
- $ msgfmt files/locale/it_IT/LC_MESSAGES/main.po -o files/locale/it_IT/LC_MESSAGES/main.mo
+ $ msgfmt files/locale/it_IT/LC_MESSAGES/messages.po -o files/locale/it_IT/LC_MESSAGES/main.mo
  ```
 

@@ -1,5 +1,4 @@
 #! /usr/bin/env python
-# pylint: disable=invalid-name, missing-module-docstring ,broad-exception-caught
 
 import os
 
@@ -19,11 +18,12 @@ if __name__ == "__main__":
 
     content = None
 
-    with open(
-            os.path.join(dirname, 'scripts', 'template.ifp'),
-            mode='r',
-            encoding='utf-8') as template:
-        try:
+    try:
+        with open(
+                os.path.join(dirname, 'scripts', 'template.ifp'),
+                mode='r',
+                encoding='utf-8') as template:
+
             content = template.read()
             content = content.replace('###COMPANY###', company)
             content = content.replace('###WEBSITE###', website)
@@ -31,16 +31,17 @@ if __name__ == "__main__":
             content = content.replace('###APP.EXE###', app_exe)
             content = content.replace('###_INTERNAL###', internal_directory)
 
-        except (Exception, ) as e:
-            print(e)
+    except (Exception, ) as e:
+        print(e)
 
     if content:
-        with open(destination_file, mode='w', encoding='utf-8') as d_file:
-            try:
+        try:
+            with open(destination_file, mode='w', encoding='utf-8') as d_file:
+
                 d_file.write(content)
                 print('#####################################')
                 print('Done!')
                 print(
                     f"Create the {appName} InstallForge config file:\n{destination_file}")
-            except (Exception, ) as e:
-                print(e)
+        except (Exception, ) as e:
+            print(e)
