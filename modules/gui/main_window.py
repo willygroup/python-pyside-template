@@ -25,6 +25,6 @@ class Window(QMainWindow):
         fileMenu = QMenu("&File", self)
         menuBar.addMenu(fileMenu)
         # Creating menus using a title
-        editMenu = menuBar.addMenu("&Edit")
-        helpMenu = menuBar.addMenu("&Help")
+        _editMenu = menuBar.addMenu("&Edit")
+        _helpMenu = menuBar.addMenu("&Help")
         self.setMenuBar(menuBar)

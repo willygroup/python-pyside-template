@@ -1,4 +1,3 @@
-# pylint: disable=import-error, disable=broad-except disable=missing-module-docstring, disable=missing-class-docstring, disable=missing-function-docstring
 class Example:
     #
     @property  # first decorate the getter method

@@ -1,4 +1,3 @@
-# pylint: disable=import-error, disable=broad-except disable=missing-module-docstring, disable=missing-class-docstring, disable=missing-function-docstring
 import os
 import sys
 
@@ -10,7 +9,8 @@ class Paths:
         # If the application is run as a bundle, the PyInstaller bootloader
         # extends the sys module by a flag frozen=True and sets the app
         # path into variable _MEIPASS'.
-        dirname = sys._MEIPASS  # pylint: disable=W0212
+        dirname = sys._MEIPASS
+
     else:
         dirname = os.path.split(os.path.dirname(os.path.abspath(__file__)))[0]
 

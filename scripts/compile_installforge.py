@@ -1,5 +1,4 @@
 #! /usr/bin/env python
-# pylint: disable=invalid-name, missing-module-docstring ,broad-exception-caught
 
 import os
 
