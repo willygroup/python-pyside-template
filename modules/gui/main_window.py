@@ -55,6 +55,7 @@ class Window(QMainWindow):
             f'<p style="text-align:right;"><i>{_("version")}:</i> {__version__}<br/>'
             f'<i>{_("Author")}:</i> Author name (author@email.com)<br/>'
             f"<br/>"
-            f'<i>{_("icons_by")}:</i>  <a href="http://p.yusukekamiyamane.com/">Yusuke Kamiyamane.</a><br/>'
+            f'<i>{_("Icons_by")}:</i>'
+            f'<a href="http://p.yusukekamiyamane.com/">Yusuke Kamiyamane.</a><br/>'
         )
         dlg.show()
