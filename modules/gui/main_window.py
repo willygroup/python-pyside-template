@@ -53,7 +53,7 @@ class Window(QMainWindow):
             f'<img src="{logo_path}" width="50" height="50">'
             f'<p style="text-align:center;"><big><b>{__project_name__}</b></big></p>'
             f'<p style="text-align:right;"><i>{_("version")}:</i> {__version__}<br/>'
-            f'<i>{_("author")}:</i> {_("Author")} (author@email.com)<br/>'
+            f'<i>{_("Author")}:</i> Author name (author@email.com)<br/>'
             f"<br/>"
             f'<i>{_("icons_by")}:</i>  <a href="http://p.yusukekamiyamane.com/">Yusuke Kamiyamane.</a><br/>'
         )
