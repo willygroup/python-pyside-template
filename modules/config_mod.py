@@ -1,6 +1,5 @@
 '''Module that handles the configuration.'''
 
-# pylint:  disable=broad-except, missing-function-docstring
 import json
 import sys
 import traceback
@@ -9,7 +8,7 @@ from types import SimpleNamespace
 from modules.paths import Paths
 
 
-class Config:  # pylint: disable=broad-except
+class Config:
 
     '''Class used to handle the configuration'''
 
