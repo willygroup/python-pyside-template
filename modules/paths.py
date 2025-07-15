@@ -9,7 +9,7 @@ class Paths:
         # If the application is run as a bundle, the PyInstaller bootloader
         # extends the sys module by a flag frozen=True and sets the app
         # path into variable _MEIPASS'.
-        dirname = sys._MEIPASS
+        dirname = sys._MEIPASS # type: ignore
 
     else:
         dirname = os.path.split(os.path.dirname(os.path.abspath(__file__)))[0]

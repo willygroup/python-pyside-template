@@ -6,7 +6,7 @@ from modules.config_mod import Config
 from modules.paths import Paths
 
 
-class TestConfigodule(unittest.TestCase):
+class TestConfigModule(unittest.TestCase):
 
     def test_init_config_with_creation(self):
 
@@ -55,8 +55,7 @@ class TestConfigodule(unittest.TestCase):
         src_config_1 = os.path.join(get_test_dirname(), "files", "config.json")
         config_1 = Paths.file("config.json")
 
-        src_config_2 = os.path.join(
-            get_test_dirname(), "files", "config2.json")
+        src_config_2 = os.path.join(get_test_dirname(), "files", "config2.json")
         config_2 = Paths.file("config2.json")
 
         shutil.copyfile(src_config_1, config_1)
@@ -64,13 +63,13 @@ class TestConfigodule(unittest.TestCase):
 
         try:
             config = Config(config_1)
-            self.assertEqual(config.data.language, 'en')
+            self.assertEqual(config.data.language, "en")
             self.assertEqual(config.data.datas.data1, 100)
 
             config.config_file = config_2
             config.load_config()
 
-            self.assertEqual(config.data.language, 'it')
+            self.assertEqual(config.data.language, "it")
             self.assertEqual(config.data.datas.data1, 1000)
         except (Exception,) as e:
             print(e)
