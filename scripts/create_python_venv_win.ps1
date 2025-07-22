@@ -1,19 +1,54 @@
-Param([parameter(Mandatory=$false,
-   HelpMessage="Set python executable")]
-   $python)
+Param(
+    [parameter(Mandatory=$false,HelpMessage="Set python executable")] $python, 
+    [parameter(Mandatory=$false,HelpMessage="Set virtual env name")] $venv_name
+    )
 
-if ($python -eq $null)
+if ($null -eq $python)
 {
     $python="python"
 }
 
-&"$python" -m venv .win_env && &".\.win_env\Scripts\activate" && python -m pip install --upgrade pip && pip install wheel && pip install -r requirements.txt && pip install pyinstaller
-
-if($?)
+if ($null -eq $venv_name)
 {
-    Write-Host "Done!"
-    Write-Host "type: 'python main.py' to launch the application"
+    $venv_name=".win_env"
 }
-else {
-    Write-Host "Something went wrong!"
+
+&"$python" -m venv "$venv_name"
+if(!($?))
+{
+    Write-Host "Error creating the python virtual environment"
+    exit
 }
+&".\$venv_name\Scripts\activate"
+if(!($?))
+{
+    Write-Host "Error activating the python virtual environment"
+    exit
+}
+python -m pip install --upgrade pip
+if(!($?))
+{
+    Write-Host "Error upgrading pip"
+    exit
+}
+pip install wheel
+if(!($?))
+{
+    Write-Host "Error installing wheel"
+    exit
+}
+pip install pyinstaller
+if(!($?))
+{
+    Write-Host "Error installing pyinstaller"
+    exit
+}
+pip install -e .
+if(!($?))
+{
+    Write-Host "Error installing the module"
+    exit
+}
+
+Write-Host "Done!"
+Write-Host "type: 'python main.py' to launch the application"
