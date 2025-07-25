@@ -2,12 +2,13 @@
 
 import gettext
 import locale
+import os
 
 import tomli
 
 from modules.paths import Paths
 
-with open("pyproject.toml", "rb") as proj_file:
+with open(os.path.join(Paths.base, "pyproject.toml"), "rb") as proj_file:
     _METADATA = tomli.load(proj_file)
     __package_name__ = _METADATA["project"]["name"]
     __version__ = _METADATA["project"]["version"]

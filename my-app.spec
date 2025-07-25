@@ -5,7 +5,7 @@ a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=[],
-    datas=[('files','files')],
+    datas=[('files','files'), ('.temp/pyproject.toml', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

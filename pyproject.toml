@@ -7,8 +7,6 @@ name = "myproject"
 version = "0.0.1"
 description = "This is my python project"
 authors = [{ name = "My Cool Name", email = "email@stuff.invalid" }]
-
-
 dependencies = [
   "PySide6",
   "pyinstaller",
@@ -19,12 +17,10 @@ dependencies = [
 ]
 
 [tool.myproject]
-githash = "FIXME" # TODO Script to update the git hash in pyproject.toml
-
+"githash" = "LOCAL"
 
 [tool.setuptools.packages.find]
 where = ["."]
-
 
 [tool.ruff]
 line-length = 100
