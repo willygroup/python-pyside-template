@@ -10,22 +10,32 @@ class TestExampleModule(unittest.TestCase):
     def test_init_example_without_args(self) -> None:
 
         tmp_dirs = prepare_env("test_init_example")
+        try:
+            example = Example()
 
-        example = Example()
+            self.assertEqual(example.value, 0)
 
-        self.assertEqual(example.value, 0)
+        except (Exception,) as e:
+            print(e)
+            self.fail()
 
-        restore_env(tmp_dirs)
+        finally:
+            restore_env(tmp_dirs)
 
     def test_init_example_with_args(self) -> None:
 
         tmp_dirs = prepare_env("test_init_example")
+        try:
+            example = Example(42)
 
-        example = Example(42)
+            self.assertEqual(example.value, 42)
 
-        self.assertEqual(example.value, 42)
+        except (Exception,) as e:
+            print(e)
+            self.fail()
 
-        restore_env(tmp_dirs)
+        finally:
+            restore_env(tmp_dirs)
 
 
 if __name__ == "__main__":
