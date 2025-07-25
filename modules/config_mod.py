@@ -1,4 +1,4 @@
-'''Module that handles the configuration.'''
+"""Module that handles the configuration."""
 
 # pylint:  disable=broad-except, missing-function-docstring
 import json
@@ -10,18 +10,11 @@ from modules.paths import Paths
 
 
 class Config:  # pylint: disable=broad-except
+    """Class used to handle the configuration"""
 
-    '''Class used to handle the configuration'''
-
-    def create_json_default_config(self):
-        '''Create default config file'''
-        config_data = {
-            "language": "en",
-            "datas": {
-                "data1": 100,
-                "data2": 200
-            }
-        }
+    def create_json_default_config(self) -> bool:
+        """Create default config file"""
+        config_data = {"language": "en", "datas": {"data1": 100, "data2": 200}}
 
         try:
             with open(self.config_file, mode="w+", encoding="utf-8") as write_file:
@@ -33,14 +26,13 @@ class Config:  # pylint: disable=broad-except
             print(e)
             return False
 
-    def load_config(self):
+    def load_config(self) -> None:
 
         try:
-            with open(self.config_file, mode='r', encoding="utf-8") as f:
+            with open(self.config_file, mode="r", encoding="utf-8") as f:
 
                 data = f.read()
-                self.data = json.loads(
-                    data, object_hook=lambda d: SimpleNamespace(**d))
+                self.data = json.loads(data, object_hook=lambda d: SimpleNamespace(**d))
 
         except FileNotFoundError:
             # Create the default config

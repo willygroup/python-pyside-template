@@ -1,23 +1,25 @@
-from PySide6.QtWidgets import QMainWindow, QLabel, QMenu, QMessageBox
-
 from PySide6.QtCore import Qt
-
 from PySide6.QtGui import QAction, QIcon
+from PySide6.QtWidgets import QLabel, QMainWindow, QMenu, QMessageBox
 
+from modules import (
+    _,
+    __githash__,
+    __package_name__,
+    __version__,
+)
 from modules.paths import Paths
-
-
-from modules import __project_name__, __version__
 
 
 class Window(QMainWindow):
     """Main Window."""
 
-    def __init__(self, parent=None):
+    def __init__(self) -> None:
         """Initializer."""
-        super().__init__(parent)
+        super().__init__()
+        self.setWindowIcon(QIcon(Paths.icon("icon.ico")))
 
-        self.setWindowTitle(__project_name__)
+        self.setWindowTitle(__package_name__)
 
         self.resize(400, 200)
 
@@ -30,7 +32,7 @@ class Window(QMainWindow):
         self.setCentralWidget(self.central_widget)
         self.createMenuBar()
 
-    def createMenuBar(self):
+    def createMenuBar(self) -> None:
 
         menu_bar = self.menuBar()
 
@@ -51,11 +53,10 @@ class Window(QMainWindow):
         info_action.triggered.connect(self.show_info_dialog)
         help_menu.addAction(info_action)
         menu_bar.addMenu(help_menu)
-        
 
         self.setMenuBar(menu_bar)
 
-    def show_info_dialog(self):
+    def show_info_dialog(self) -> None:
         """
         Shows the About dialog
         """
@@ -68,9 +69,11 @@ class Window(QMainWindow):
 
         dlg.setText(
             f'<img src="{logo_path}" width="50" height="50">'
-            f'<p style="text-align:center;"><big><b>{__project_name__}</b></big></p>'
+            f'<p style="text-align:center;"><big><b>{__package_name__}</b></big></p>'
             f'<p style="text-align:right;"><i>{_("version")}:</i> {__version__}<br/>'
             f'<i>{_("Author")}:</i> Author name (author@email.com)<br/>'
+            f"<br/>"
+            f"<i>githash: {__githash__}<br/>"
             f"<br/>"
             f'<i>{_("Icons_by")}:</i>'
             f'<a href="http://p.yusukekamiyamane.com/">Yusuke Kamiyamane.</a><br/>'

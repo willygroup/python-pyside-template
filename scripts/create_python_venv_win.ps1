@@ -14,37 +14,61 @@ if ($null -eq $venv_name)
 }
 
 &"$python" -m venv "$venv_name"
-if(!($?))
+if($?)
+{
+    Write-Host "Python virtual environment created with success"
+}
+else
 {
     Write-Host "Error creating the python virtual environment"
     exit
 }
 &".\$venv_name\Scripts\activate"
-if(!($?))
+if($?)
+{
+    Write-Host "Python virtual environment activated with success"
+}
+else
 {
     Write-Host "Error activating the python virtual environment"
     exit
 }
 python -m pip install --upgrade pip
-if(!($?))
+if($?)
+{
+    Write-Host "Pip upgraded with success"
+}
+else
 {
     Write-Host "Error upgrading pip"
     exit
 }
 pip install wheel
-if(!($?))
+if($?)
+{
+    Write-Host "Wheel installed with success"
+}
+else
 {
     Write-Host "Error installing wheel"
     exit
 }
 pip install pyinstaller
-if(!($?))
+if($?)
+{
+    Write-Host "pyinstalled installed with success"
+}
+else
 {
     Write-Host "Error installing pyinstaller"
     exit
 }
 pip install -e .
-if(!($?))
+if($?)
+{
+    Write-Host "Module installed with success"
+}
+else
 {
     Write-Host "Error installing the module"
     exit

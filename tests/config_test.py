@@ -1,21 +1,23 @@
+import os
 import shutil
 import unittest
-import os
+
 from commons import get_test_dirname, prepare_env, restore_env
+
 from modules.config_mod import Config
 from modules.paths import Paths
 
 
 class TestConfigModule(unittest.TestCase):
 
-    def test_init_config_with_creation(self):
+    def test_init_config_with_creation(self) -> None:
 
         tmp_dir = prepare_env("test_init_config_with_creation")
 
         config_file = Paths.file("not_existing_conf.json")
 
         try:
-            _ = Config(config_file)
+            _res = Config(config_file)
             self.assertTrue(os.path.isfile(config_file))
 
         except (Exception,) as e:
@@ -25,7 +27,7 @@ class TestConfigModule(unittest.TestCase):
         finally:
             restore_env(tmp_dir)
 
-    def test_init_config_with_existing_config(self):
+    def test_init_config_with_existing_config(self) -> None:
 
         tmp_dir = prepare_env("test_init_config_with_existing_config")
 
@@ -37,7 +39,7 @@ class TestConfigModule(unittest.TestCase):
         try:
             self.assertTrue(os.path.isfile(dest_config))
 
-            _ = Config(dest_config)
+            _res = Config(dest_config)
 
             self.assertTrue(os.path.isfile(dest_config))
 
@@ -48,7 +50,7 @@ class TestConfigModule(unittest.TestCase):
         finally:
             restore_env(tmp_dir)
 
-    def test_load_config(self):
+    def test_load_config(self) -> None:
 
         tmp_dir = prepare_env("test_load_config")
 

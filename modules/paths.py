@@ -9,7 +9,7 @@ class Paths:
         # If the application is run as a bundle, the PyInstaller bootloader
         # extends the sys module by a flag frozen=True and sets the app
         # path into variable _MEIPASS'.
-        dirname = sys._MEIPASS # type: ignore
+        dirname = sys._MEIPASS  # type: ignore
 
     else:
         dirname = os.path.split(os.path.dirname(os.path.abspath(__file__)))[0]
@@ -23,7 +23,7 @@ class Paths:
     # File loaders.
 
     @classmethod
-    def init(cls, directory):
+    def init(cls, directory: str) -> None:
         cls.base = directory
         cls.files = os.path.join(cls.base, "files")
         cls.images = os.path.join(cls.base, "files", "images")
@@ -31,17 +31,17 @@ class Paths:
         cls.locales = os.path.join(cls.base, "files", "locale")
 
     @classmethod
-    def image(cls, filename):
+    def image(cls, filename: str) -> str:
         return os.path.join(cls.images, filename)
 
     @classmethod
-    def icon(cls, filename):
+    def icon(cls, filename: str) -> str:
         return os.path.join(cls.icons, filename)
 
     @classmethod
-    def locale(cls, filename):
+    def locale(cls, filename: str) -> str:
         return os.path.join(cls.locales, filename)
 
     @classmethod
-    def file(cls, filename):
+    def file(cls, filename: str) -> str:
         return os.path.join(cls.files, filename)

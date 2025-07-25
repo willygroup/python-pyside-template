@@ -11,12 +11,12 @@ def get_test_dirname() -> str:
     return dirname
 
 
-def prepare_env(suffix):
+def prepare_env(suffix: str) -> str:
     tmp_dir = tempfile.mkdtemp("tmp_", suffix)
     Paths.init(tmp_dir)
     os.makedirs(Paths.files)
     return tmp_dir
 
 
-def restore_env(directory):
+def restore_env(directory: str) -> None:
     shutil.rmtree(directory, ignore_errors=True)
