@@ -1,6 +1,15 @@
 # My Project
 Description
 
+
+## Updating sub modules
+```bash
+$ git submodule init
+$ git submodule update
+$ git submodule update --init --recursive
+```
+
+
 ## Python Environment
 ### Linux
 #### To create the python envirnoment:
