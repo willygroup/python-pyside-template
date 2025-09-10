@@ -1,3 +1,6 @@
+from modules.error_mod import DataError
+
+
 class Example:
     #
     @property  # first decorate the getter method
@@ -16,3 +19,13 @@ class Example:
 
     def __init__(self, value: int = 0) -> None:
         self._value = value
+
+    def function_1(self, a: int, b: int) -> int:
+        return int(a) + int(b)
+
+    def function_2(self, a: float, b: float) -> float:
+        try:
+            c = a / b
+            return c
+        except Exception as exc:
+            raise DataError("Division by zero!") from exc
