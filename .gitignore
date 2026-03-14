@@ -6,7 +6,10 @@ tmp/*
 .win_env/
 dist/
 *.noseids
-scripts
+scripts/
+*~
+_my-app.ifp
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -135,6 +138,3 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
-#Personal
-*~
-_my-app.ifp

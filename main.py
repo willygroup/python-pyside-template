@@ -1,48 +1,37 @@
 #! /usr/bin/env python
-'''
+"""
 MyProject Description
-'''
+"""
 
-import gettext
-import locale
+
 import logging
 import sys
-from PySide6.QtWidgets import QApplication, QWidget
 
+from PySide6.QtWidgets import QApplication
+
+from modules import _, __package_name__
+from modules.gui.main_window import Window
 from modules.paths import Paths
-
-
-__project_name__ = "myproject"
-
-CURRENT_LOCALE, _ = locale.getlocale()
-if CURRENT_LOCALE == "Italian_Italy":
-    CURRENT_LOCALE = "it_IT"
-else:
-    CURRENT_LOCALE = "en_US"
-locale_path = Paths.locales
-dictionary = gettext.translation("main", locale_path, [CURRENT_LOCALE])
-dictionary.install()
-_ = dictionary.gettext
-
 
 if __name__ == "__main__":
 
     FORMAT = "%(asctime)-15s `%(name)s` => '%(message)s'"
-    log_file = Paths.file(f"{__project_name__}.log")
+    log_file = Paths.file(f"{__package_name__}.log")
     logging.basicConfig(filename=log_file, level=logging.INFO, format=FORMAT)
     logger = logging.getLogger("main")
 
-    logger.info("App Started")
+    logger.info(_("App Started"))
 
     app = QApplication(sys.argv)
 
     # Create a Qt widget, which will be our window.
-    window = QWidget()
+    window = Window()
+
     window.show()  # IMPORTANT!!!!! Windows are hidden by default.
 
     # Start the event loop.
     app.exec()
 
-    logger.info("App Closed")
+    logger.info(_("App Closed"))
 
     sys.exit(0)

@@ -1,7 +1,7 @@
-# pylint: disable=import-error, disable=broad-except disable=missing-module-docstring, disable=missing-class-docstring, disable=missing-function-docstring
 import os
 import shutil
 import tempfile
+from dataclasses import dataclass
 
 from modules.paths import Paths
 
@@ -12,12 +12,23 @@ def get_test_dirname() -> str:
     return dirname
 
 
-def prepare_env(suffix):
+def prepare_env(suffix: str) -> str:
     tmp_dir = tempfile.mkdtemp("tmp_", suffix)
     Paths.init(tmp_dir)
     os.makedirs(Paths.files)
     return tmp_dir
 
 
-def restore_env(directory):
+def restore_env(directory: str) -> None:
     shutil.rmtree(directory, ignore_errors=True)
+
+
+@dataclass
+class TestData:
+    def __init__(
+        self, name: str, outcome: bool | None, params: tuple, expected: tuple
+    ) -> None:
+        self.name = name
+        self.outcome = outcome
+        self.params = params
+        self.expected = expected

@@ -1,0 +1,9 @@
+{
+  "exclude": [
+    ".win_env",
+    ".linux_env",
+    ".git",
+    ".vscode",
+    "**/__pycache__",
+  ],
+}
