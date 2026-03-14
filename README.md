@@ -2,13 +2,10 @@
 Description
 
 
-## Updating sub modules
+## Cloning scripts repository
 ```bash
-$ git submodule init
-$ git submodule update
-$ git submodule update --init --recursive
+$ git clone git@github.com:willygroup/scripts.git
 ```
-
 
 ## Python Environment
 ### Linux
