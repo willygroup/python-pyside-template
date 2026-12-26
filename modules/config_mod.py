@@ -18,7 +18,6 @@ class Config:  # pylint: disable=broad-except
 
         try:
             with open(self.config_file, mode="w+", encoding="utf-8") as write_file:
-
                 json.dump(config_data, write_file)
 
                 return True
@@ -30,7 +29,6 @@ class Config:  # pylint: disable=broad-except
 
         try:
             with open(self.config_file, mode="r", encoding="utf-8") as f:
-
                 data = f.read()
                 self.data = json.loads(data, object_hook=lambda d: SimpleNamespace(**d))
 

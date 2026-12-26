@@ -9,7 +9,6 @@ from modules.paths import Paths
 
 
 class TestConfigModule(unittest.TestCase):
-
     def test_init_config_with_creation(self) -> None:
 
         tmp_dir = prepare_env("test_init_config_with_creation")

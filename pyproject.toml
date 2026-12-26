@@ -7,20 +7,28 @@ name = "myproject"
 version = "0.0.1"
 description = "This is my python project"
 authors = [{ name = "My Cool Name", email = "email@stuff.invalid" }]
+requires-python = ">=3.10"
 dependencies = [
   "PySide6",
+  "gitpython",
+  "tomli; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = [
   "pyinstaller",
   "ruff",
   "pylint",
-  "gitpython",
-  "tomli",
 ]
 
 [tool.myproject]
-"githash" = "LOCAL"
+githash = "LOCAL"
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["modules*"]
+
+# --- RUFF ---
 
 [tool.ruff]
 line-length = 100
@@ -43,3 +51,70 @@ fixable = ["ALL"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
+
+# --- PYLINT ---
+
+[tool.pylint.main]
+py-version = "3.10"
+extension-pkg-allow-list = ["PySide6"]
+fail-under = 10.0
+ignore-paths = ["^tests/"]
+ignore-patterns = ["^\\.#"]
+jobs = 1
+persistent = true
+
+[tool.pylint.basic]
+good-names = ["i", "j", "k", "ex", "Run", "_"]
+bad-names = ["foo", "bar", "baz", "toto", "tutu", "tata"]
+no-docstring-rgx = "^_"
+
+[tool.pylint.variables]
+additional-builtins = ["_"]
+dummy-variables-rgx = "_+$|(_[a-zA-Z0-9_]*[a-zA-Z0-9]+?$)|dummy|^ignored_|^unused_"
+ignored-argument-names = "_.*|^ignored_|^unused_"
+
+[tool.pylint.format]
+max-line-length = 100
+max-module-lines = 1000
+
+[tool.pylint.design]
+max-args = 5
+max-positional-arguments = 5
+max-attributes = 7
+max-bool-expr = 5
+max-branches = 12
+max-locals = 15
+max-parents = 7
+max-public-methods = 20
+max-returns = 6
+max-statements = 50
+min-public-methods = 2
+
+[tool.pylint.similarities]
+ignore-comments = true
+ignore-docstrings = true
+ignore-imports = true
+ignore-signatures = true
+min-similarity-lines = 4
+
+[tool.pylint."messages control"]
+disable = [
+  "raw-checker-failed",
+  "bad-inline-option",
+  "locally-disabled",
+  "file-ignored",
+  "suppressed-message",
+  "useless-suppression",
+  "deprecated-pragma",
+  "use-symbolic-message-instead",
+  "use-implicit-booleaness-not-comparison-to-string",
+  "use-implicit-booleaness-not-comparison-to-zero",
+  "missing-module-docstring",
+  "missing-class-docstring",
+  "missing-function-docstring",
+  "invalid-name",
+  "broad-exception-caught",
+  "import-error",
+  "duplicate-code",
+  "protected-access",
+]

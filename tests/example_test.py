@@ -21,7 +21,6 @@ function2_dataset = [
 
 
 class TestExampleModule(unittest.TestCase):
-
     def test_init_example_without_args(self) -> None:
 
         tmp_dirs = prepare_env("test_init_example")

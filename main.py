@@ -3,7 +3,6 @@
 MyProject Description
 """
 
-
 import logging
 import sys
 
@@ -14,7 +13,6 @@ from modules.gui.main_window import Window
 from modules.paths import Paths
 
 if __name__ == "__main__":
-
     FORMAT = "%(asctime)-15s `%(name)s` => '%(message)s'"
     log_file = Paths.file(f"{__package_name__}.log")
     logging.basicConfig(filename=log_file, level=logging.INFO, format=FORMAT)

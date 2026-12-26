@@ -3,7 +3,6 @@ import sys
 
 
 class Paths:
-
     dirname = None
     if getattr(sys, "frozen", False):
         # If the application is run as a bundle, the PyInstaller bootloader

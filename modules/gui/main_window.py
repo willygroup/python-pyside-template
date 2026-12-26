@@ -46,9 +46,7 @@ class Window(QMainWindow):
         menu_bar.addMenu(file_menu)
 
         help_menu = QMenu(_("&Help"))
-        info_action = QAction(
-            QIcon(Paths.icon("information-italic.png")), _("&Info"), self
-        )
+        info_action = QAction(QIcon(Paths.icon("information-italic.png")), _("&Info"), self)
 
         info_action.triggered.connect(self.show_info_dialog)
         help_menu.addAction(info_action)
@@ -71,11 +69,11 @@ class Window(QMainWindow):
             f'<img src="{logo_path}" width="50" height="50">'
             f'<p style="text-align:center;"><big><b>{__package_name__}</b></big></p>'
             f'<p style="text-align:right;"><i>{_("version")}:</i> {__version__}<br/>'
-            f'<i>{_("Author")}:</i> Author name (author@email.com)<br/>'
+            f"<i>{_('Author')}:</i> Author name (author@email.com)<br/>"
             f"<br/>"
             f"<i>githash: {__githash__}<br/>"
             f"<br/>"
-            f'<i>{_("Icons_by")}:</i>'
+            f"<i>{_('Icons_by')}:</i>"
             f'<a href="http://p.yusukekamiyamane.com/">Yusuke Kamiyamane.</a><br/>'
         )
 
