@@ -118,3 +118,6 @@ disable = [
   "duplicate-code",
   "protected-access",
 ]
+
+[tool.pylint.typecheck]
+generated-members = ["PySide6.*", "*.connect", "*.emit", "*.disconnect"]
