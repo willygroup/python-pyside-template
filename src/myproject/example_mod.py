@@ -1,4 +1,4 @@
-from modules.error_mod import DataError
+from myproject.error_mod import DataError
 
 
 class Example:

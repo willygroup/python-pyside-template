@@ -3,17 +3,14 @@ import sys
 
 
 class Paths:
-    dirname = None
     if getattr(sys, "frozen", False):
         # If the application is run as a bundle, the PyInstaller bootloader
         # extends the sys module by a flag frozen=True and sets the app
-        # path into variable _MEIPASS'.
-        dirname = sys._MEIPASS  # type: ignore
-
+        # path into variable _MEIPASS.
+        base = sys._MEIPASS  # type: ignore  # pylint: disable=no-member
     else:
-        dirname = os.path.split(os.path.dirname(os.path.abspath(__file__)))[0]
+        base = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
-    base = os.path.join(os.path.dirname(__file__), "..")
     files = os.path.join(base, "files")
     images = os.path.join(base, "files", "images")
     icons = os.path.join(base, "files", "icons")

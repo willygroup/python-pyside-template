@@ -2,13 +2,13 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import QLabel, QMainWindow, QMenu, QMessageBox
 
-from modules import (
+from myproject import (
     _,
     __githash__,
     __package_name__,
     __version__,
 )
-from modules.paths import Paths
+from myproject.paths import Paths
 
 
 class Window(QMainWindow):
@@ -46,7 +46,9 @@ class Window(QMainWindow):
         menu_bar.addMenu(file_menu)
 
         help_menu = QMenu(_("&Help"))
-        info_action = QAction(QIcon(Paths.icon("information-italic.png")), _("&Info"), self)
+        info_action = QAction(
+            QIcon(Paths.icon("information-italic.png")), _("&Info"), self
+        )
 
         info_action.triggered.connect(self.show_info_dialog)
         help_menu.addAction(info_action)

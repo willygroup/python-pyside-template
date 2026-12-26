@@ -1,7 +1,7 @@
 import os
 import unittest
 
-from modules.paths import Paths
+from myproject.paths import Paths
 from tests.commons import (
     prepare_env,
     restore_env,
@@ -83,7 +83,9 @@ class TestPathsMethods(unittest.TestCase):
 
         try:
             Paths.init(tmp_dir)
-            self.assertEqual(Paths.locale("file"), os.path.join(tmp_dir, "files", "locale", "file"))
+            self.assertEqual(
+                Paths.locale("file"), os.path.join(tmp_dir, "files", "locale", "file")
+            )
 
         except (Exception,) as e:
             print(e)

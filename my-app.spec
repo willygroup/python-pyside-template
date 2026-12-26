@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['main.py'],
+    ['src/myproject/__main__.py'],
     pathex=[],
     binaries=[],
     datas=[('files','files'), ('.temp/pyproject.toml', '.')],

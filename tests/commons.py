@@ -3,7 +3,7 @@ import shutil
 import tempfile
 from dataclasses import dataclass
 
-from modules.paths import Paths
+from myproject.paths import Paths
 
 
 def get_test_dirname() -> str:
@@ -25,7 +25,9 @@ def restore_env(directory: str) -> None:
 
 @dataclass
 class TestData:
-    def __init__(self, name: str, outcome: bool | None, params: tuple, expected: tuple) -> None:
+    def __init__(
+        self, name: str, outcome: bool | None, params: tuple, expected: tuple
+    ) -> None:
         self.name = name
         self.outcome = outcome
         self.params = params

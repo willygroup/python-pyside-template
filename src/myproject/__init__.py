@@ -11,7 +11,7 @@ else:
     import tomli
 
 
-from modules.paths import Paths
+from .paths import Paths
 
 with open(os.path.join(Paths.base, "pyproject.toml"), "rb") as proj_file:
     _METADATA = tomli.load(proj_file)

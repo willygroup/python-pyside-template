@@ -5,5 +5,8 @@
     ".git",
     ".vscode",
     "**/__pycache__",
-  ],
+],
+"extraPaths": [
+    "./src/myproject"
+],
 }
