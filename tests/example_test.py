@@ -1,9 +1,8 @@
 import unittest
 
-from tests.commons import TestData, prepare_env, restore_env
-
 from myproject.error_mod import DataError
 from myproject.example_mod import Example
+from tests.commons import TestData, prepare_env, restore_env
 
 function1_dataset = [
     TestData("function1_ok_1", True, (3, 5), (8,)),

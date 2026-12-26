@@ -2,10 +2,9 @@ import os
 import shutil
 import unittest
 
-from tests.commons import get_test_dirname, prepare_env, restore_env
-
 from myproject.config_mod import Config
 from myproject.paths import Paths
+from tests.commons import get_test_dirname, prepare_env, restore_env
 
 
 class TestConfigModule(unittest.TestCase):

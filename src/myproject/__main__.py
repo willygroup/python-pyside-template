@@ -9,6 +9,7 @@ import sys
 from PySide6.QtWidgets import QApplication
 
 from myproject import _, __package_name__
+
 from .gui.main_window import Window
 from .paths import Paths
 

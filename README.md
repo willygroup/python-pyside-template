@@ -1,117 +1,150 @@
-# My Project
+# myproject
+
 Description
 
+## Software Requirements
 
-## Cloning scripts repository
-```bash
-$ git clone git@github.com:willygroup/scripts.git
-```
+- Python (`>= 3.10`)
+- `pip` Python module
+- `venv` Python module
+- *(Optional)* `gettext` tools (`xgettext`, `msgfmt`) and [Poedit](https://poedit.net) for localization
+
+## Quick Start (Using This Template)
+
+1. **Clone the repository and helper scripts**:
+   ```bash
+   git clone git@github.com:willygroup/scripts.git
+   ```
+2. **Initialize the project name** (replaces `myproject` and `my-app` across folders, imports, `.spec`, `.ifp`, and `pyproject.toml`):
+   ```bash
+   # Preview changes without modifying files
+   python scripts/init_project.py your_package_name --dry-run
+
+   # Apply the new name
+   python scripts/init_project.py your_package_name
+   ```
+   *(Run `python scripts/init_project.py --help` for full usage details.)*
 
 ## Python Environment
+
 ### Linux
-#### To create the python envirnoment:
+
+#### Create the Python environment
 ```bash
-$ source ./scripts/create_python_venv_linux.sh
+source ./scripts/create_python_venv_linux.sh
 ```
 
-#### To activate the python environment
+#### Activate the Python environment
 ```bash
-$ source .linux_env/bin/activate
+source .linux_env/bin/activate
 ```
 or
 ```bash
-$ source scripts/activate_linux_venv.sh
+source scripts/activate_linux_venv.sh
 ```
 
-#### To deactivate the python environment
+#### Install the package in editable mode
 ```bash
-$ deactivate
+pip install -e ".[dev]"
 ```
 
 #### Run the program
-After the python env activation
+After activating the Python environment:
 ```bash
-$ python main.py
+python -m myproject
 ```
 
-### Windows Powershell
-#### To create the python envirnoment:
-```shell
-$ .\scripts\create_python_venv_win.sh
+#### Deactivate the Python environment
+```bash
+deactivate
 ```
 
-#### To activate the python environment
-```shell
-$ .\scripts\activate_win_venv.ps1
+### Windows PowerShell
+
+#### Create the Python environment
+```powershell
+.\scripts\create_python_venv_win.ps1
 ```
 
-#### To deactivate the python environment
-```shell
-$ deactivate
+#### Activate the Python environment
+```powershell
+.\scripts\activate_win_venv.ps1
+```
+
+#### Install the package in editable mode
+```powershell
+pip install -e ".[dev]"
 ```
 
 #### Run the program
-After the python env activation
-```shell
-$ python main.py
+After activating the Python environment:
+```powershell
+python -m myproject
 ```
 
-#### Create a Windows executable
-# TODO check on this
-
-## Edit my-app.spec file with changing the app name, and other stuff
-
-
-## Launch the following script that with the power of pyinstaller will try to create the executable file
-```shell
-$ .\scripts\create_exe.ps1
+#### Deactivate the Python environment
+```powershell
+deactivate
 ```
 
-## Once that a working dist/<appname>/<appname>.exe file is created you can launch the script
-```shell
-$ .\scripts\compile_installforge.py
+## Development & Quality Checks
+
+All linter, formatter, and coverage rules are configured in `pyproject.toml` and automatically verified via GitHub Actions.
+
+- **Linting & Formatting (Ruff)**:
+  ```bash
+  ruff check .
+  ruff format --check .
+  ```
+- **Static Analysis (Pylint)**:
+  ```bash
+  pylint src scripts
+  ```
+- **Unit Tests & Code Coverage**:
+  ```bash
+  coverage run -m unittest discover -v -s "tests/" -p "*_test.py"
+  coverage report
+  ```
+
+## Create a Windows Executable & Installer
+
+1. Review `my-app.spec` (ensure the entry point points to `src/myproject/__main__.py` and the app name is updated).
+2. Launch the PyInstaller build script to generate the executable:
+   ```powershell
+   .\scripts\create_exe.ps1
+   ```
+3. Once `dist/<appname>/<appname>.exe` is created and tested, build the installer with InstallForge:
+   ```powershell
+   .\scripts\compile_installforge.py
+   ```
+
+## How to Use `myproject`
+
+### Start the application with a different language on Linux
+```bash
+LANG=it_IT.UTF-8 python -m myproject
+LANG=en_US.UTF-8 python -m myproject
 ```
 
-## Software Requirements
- - python 
- - pip python module
- - venv python module
+### Translate Your Application
 
+#### Option 1: Create and update `.po` files with a script
+Run `create_translation_files.ps1` to automatically create or update `.po` files, then use [Poedit](https://poedit.net) to translate strings and compile `.mo` files.
 
-# How to use `MyProject`
+#### Option 2: Manual translation workflow
 
-## TODO
-
-## Start the application with a different language in linux
- ```bash
- $ LANG=it_IT.UTF-8 python main.py
- $ LANG=en_US.UTF-8 python main.py 
- ```
-
-## Translate you application
-
-### Create and update .po files with a script
-You can use the script 'create_translation_files.ps1' that update or create the .po files, then you can use poedit to translate and create the .mo files
-or you can create and update the files manually following the steps below.
-
-### Create .po translation file
- ```bash 
- $ xgettext $(git ls-files '*.py') 
- ```
- This will create a `messages.po` file in the root directory (if there are any message to translate).
-
- Copy it in the language directory `files/locale/<LANG>/LC_MESSAGES`
-
-### Translate
-Now you can use a software like poedit to edit the localization file: https://poedit.net/
-
-### Create .mo translation file from .po
- ```bash
- $ msgfmt files/locale/<LANG>/LC_MESSAGES/messages.po -o files/locale/<LANG>/LC_MESSAGES/main.mo
- ```
-
- Example:
- ```bash
- $ msgfmt files/locale/it_IT/LC_MESSAGES/messages.po -o files/locale/it_IT/LC_MESSAGES/main.mo
- ```
-
+1. **Extract translatable strings into a `.po` file**:
+   ```bash
+   xgettext \$(git ls-files '*.py')
+   ```
+   This creates a `messages.po` file in the root directory. Copy it into the target language folder `files/locale/<LANG>/LC_MESSAGES/`.
+2. **Translate strings**:
+   Open `files/locale/<LANG>/LC_MESSAGES/messages.po` with [Poedit](https://poedit.net) and add your translations.
+3. **Compile `.po` into `.mo`**:
+   ```bash
+   msgfmt files/locale/<LANG>/LC_MESSAGES/messages.po -o files/locale/<LANG>/LC_MESSAGES/messages.mo
+   ```
+   Example for Italian:
+   ```bash
+   msgfmt files/locale/it_IT/LC_MESSAGES/messages.po -o files/locale/it_IT/LC_MESSAGES/messages.mo
+   ```
