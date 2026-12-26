@@ -19,6 +19,7 @@ dev = [
   "pyinstaller",
   "ruff",
   "pylint",
+  "coverage",
 ]
 
 [tool.myproject]
@@ -121,3 +122,20 @@ disable = [
 
 [tool.pylint.typecheck]
 generated-members = ["PySide6\\..*", ".*\\.connect$", ".*\\.emit$", ".*\\.disconnect$"]
+
+
+# --- COVERAGE ---
+
+[tool.coverage.run]
+source = ["modules"]
+branch = true
+omit = [
+  "tests/*",
+  "*/__init__.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+# Decommenta la riga sotto se vuoi che la build fallisca sotto una certa soglia %
+# fail_under = 80

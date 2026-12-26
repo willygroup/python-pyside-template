@@ -36,6 +36,7 @@ jobs:
         run: |
           pylint $(git ls-files '*.py')
 
-      - name: Unit tests
+      - name: Unit tests & Coverage
         run: |
-          xvfb-run -a python -m unittest discover -v -s "tests/" -p "*_test.py"
+          xvfb-run -a coverage run -m unittest discover -v -s "tests/" -p "*_test.py"
+          coverage report
