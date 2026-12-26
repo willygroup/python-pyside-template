@@ -3,8 +3,13 @@
 import gettext
 import locale
 import os
+import sys
 
-import tomli
+if sys.version_info >= (3, 11):
+    import tomllib as tomli
+else:
+    import tomli
+
 
 from modules.paths import Paths
 
