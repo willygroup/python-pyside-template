@@ -120,4 +120,4 @@ disable = [
 ]
 
 [tool.pylint.typecheck]
-generated-members = ["PySide6.*", "*.connect", "*.emit", "*.disconnect"]
+generated-members = ["PySide6\\..*", ".*\\.connect$", ".*\\.emit$", ".*\\.disconnect$"]
