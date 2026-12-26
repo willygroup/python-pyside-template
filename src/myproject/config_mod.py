@@ -6,7 +6,7 @@ import sys
 import traceback
 from types import SimpleNamespace
 
-from .paths import Paths
+from myproject.paths import Paths
 
 
 class Config:  # pylint: disable=broad-except

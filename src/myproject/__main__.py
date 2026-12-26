@@ -9,9 +9,8 @@ import sys
 from PySide6.QtWidgets import QApplication
 
 from myproject import _, __package_name__
-
-from .gui.main_window import Window
-from .paths import Paths
+from myproject.gui.main_window import Window
+from myproject.paths import Paths
 
 if __name__ == "__main__":
     FORMAT = "%(asctime)-15s `%(name)s` => '%(message)s'"

@@ -1,11 +1,12 @@
 # -*- mode: python ; coding: utf-8 -*-
 import os
+from PyInstaller.utils.hooks import copy_metadata
 
 a = Analysis(
     ['src/myproject/__main__.py'],
     pathex=['src'],
     binaries=[],
-    datas=[('files', 'files'), ('.temp/pyproject.toml', '.')],
+    datas=[('files', 'files')] + copy_metadata('myproject'),
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

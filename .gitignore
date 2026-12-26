@@ -8,6 +8,7 @@ dist/
 *.noseids
 scripts/
 scripts
+src/**/_build_info.py
 *~
 _my-app.ifp
 

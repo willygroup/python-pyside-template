@@ -11,7 +11,12 @@ if sys.version_info >= (3, 11):
 else:
     import tomli
 
-from .paths import Paths
+from myproject.paths import Paths
+
+try:
+    from myproject._build_info import GITHASH as __githash__  # type: ignore[import-not-found]
+except ImportError:
+    __githash__ = "LOCAL"
 
 _PYPROJECT_PATH = os.path.join(Paths.base, "pyproject.toml")
 
@@ -22,21 +27,18 @@ if os.path.exists(_PYPROJECT_PATH):
         __version__ = _METADATA["project"]["version"]
         __author_name__ = _METADATA["project"]["authors"][0]["name"]
         __author_email__ = _METADATA["project"]["authors"][0]["email"]
-        __githash__ = _METADATA["tool"]["myproject"]["githash"]
 else:
     try:
-        _PKG_META = metadata(__name__)
+        _PKG_META = metadata("myproject")
         __package_name__ = _PKG_META["Name"]
         __version__ = _PKG_META["Version"]
         __author_name__ = _PKG_META.get("Author", "")
         __author_email__ = _PKG_META.get("Author-email", "")
     except PackageNotFoundError:
-        __package_name__ = __name__
+        __package_name__ = "myproject"
         __version__ = "0.0.0"
         __author_name__ = ""
         __author_email__ = ""
-    __githash__ = "INSTALLED"
-
 
 CURRENT_LOCALE, _ = locale.getlocale()
 if CURRENT_LOCALE in ("Italian_Italy", "it_IT"):
